@@ -1,0 +1,161 @@
+/* 🌟 TANRISAL EDİTÖR STİLLERİ */
+
+/* SEO Skor Paneli */
+.cosmic-panel {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.cosmic-panel h3 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* SEO Skor Çemberi */
+.score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#4CAF50 0%, #ddd 0%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.score-circle .score {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.score-circle .label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* SEO İstatistikleri */
+.seo-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat .value {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.stat .label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Şablon Butonları */
+.cosmic-templates {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.template-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.template-btn {
+    background: white;
+    border: 2px solid #007cba;
+    border-radius: 25px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 12px;
+}
+
+.template-btn:hover {
+    background: #007cba;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,124,186,0.3);
+}
+
+/* Medya Optimizasyon Kutusu */
+.cosmic-media-optimization {
+    padding: 15px;
+}
+
+.media-stats {
+    background: #e7f3ff;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.media-stats p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+/* AI Önerileri */
+.ai-suggestions {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* SEO Önerileri Listesi */
+.seo-suggestions {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.seo-suggestions h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+#seo-suggestions-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 12px;
+}
+
+#seo-suggestions-list li {
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .template-buttons {
+        flex-direction: column;
+    }
+    
+    .seo-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .template-btn {
+        text-align: center;
+    }
+}

@@ -1,0 +1,245 @@
+/**
+ * Cosmic Gallery CSS v6.1 - NO FLICKER
+ * Tüm layout'lar kritik CSS ile gelir, JS beklemez
+ */
+
+/* ========== BASE ========== */
+.cosmic-album-front {
+    margin: 30px 0;
+    width: 100%;
+}
+
+.cosmic-album-grid {
+    width: 100%;
+}
+
+/* ========== GRID LAYOUT ========== */
+.cosmic-layout-grid .cosmic-album-grid {
+    display: grid !important;
+    gap: 20px;
+}
+
+.cosmic-layout-grid.cosmic-cols-1 .cosmic-album-grid { grid-template-columns: 1fr !important; }
+.cosmic-layout-grid.cosmic-cols-2 .cosmic-album-grid { grid-template-columns: repeat(2, 1fr) !important; }
+.cosmic-layout-grid.cosmic-cols-3 .cosmic-album-grid { grid-template-columns: repeat(3, 1fr) !important; }
+.cosmic-layout-grid.cosmic-cols-4 .cosmic-album-grid { grid-template-columns: repeat(4, 1fr) !important; }
+.cosmic-layout-grid.cosmic-cols-5 .cosmic-album-grid { grid-template-columns: repeat(5, 1fr) !important; }
+.cosmic-layout-grid.cosmic-cols-6 .cosmic-album-grid { grid-template-columns: repeat(6, 1fr) !important; }
+
+/* ========== MASONRY LAYOUT ========== */
+.cosmic-layout-masonry .cosmic-album-grid {
+    display: block !important;
+    column-gap: 20px;
+}
+.cosmic-layout-masonry.cosmic-cols-2 .cosmic-album-grid { column-count: 2; }
+.cosmic-layout-masonry.cosmic-cols-3 .cosmic-album-grid { column-count: 3; }
+.cosmic-layout-masonry.cosmic-cols-4 .cosmic-album-grid { column-count: 4; }
+.cosmic-layout-masonry .cosmic-album-card {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    display: inline-block;
+    width: 100%;
+}
+
+/* ========== POLAROID LAYOUT ========== */
+.cosmic-layout-polaroid .cosmic-album-grid {
+    display: grid !important;
+    gap: 30px;
+}
+.cosmic-layout-polaroid.cosmic-cols-1 .cosmic-album-grid { grid-template-columns: 1fr; }
+.cosmic-layout-polaroid.cosmic-cols-2 .cosmic-album-grid { grid-template-columns: repeat(2, 1fr); }
+.cosmic-layout-polaroid.cosmic-cols-3 .cosmic-album-grid { grid-template-columns: repeat(3, 1fr); }
+.cosmic-layout-polaroid .cosmic-album-card {
+    background: #fff;
+    padding: 12px 12px 20px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+.cosmic-layout-polaroid .cosmic-album-card:nth-child(odd) { transform: rotate(-2deg); }
+.cosmic-layout-polaroid .cosmic-album-card:nth-child(even) { transform: rotate(2deg); }
+.cosmic-layout-polaroid .cosmic-album-card:hover { transform: rotate(0deg) scale(1.02) !important; }
+
+/* ========== CIRCLE LAYOUT ========== */
+.cosmic-layout-circle .cosmic-album-grid {
+    display: grid !important;
+    gap: 20px;
+}
+.cosmic-layout-circle.cosmic-cols-1 .cosmic-album-grid { grid-template-columns: 1fr; }
+.cosmic-layout-circle.cosmic-cols-2 .cosmic-album-grid { grid-template-columns: repeat(2, 1fr); }
+.cosmic-layout-circle.cosmic-cols-3 .cosmic-album-grid { grid-template-columns: repeat(3, 1fr); }
+.cosmic-layout-circle.cosmic-cols-4 .cosmic-album-grid { grid-template-columns: repeat(4, 1fr); }
+.cosmic-layout-circle .cosmic-image-wrapper {
+    border-radius: 50%;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+}
+.cosmic-layout-circle .cosmic-gallery-img {
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+/* ========== SLIDER & CAROUSEL ========== */
+.cosmic-layout-slider .cosmic-album-grid,
+.cosmic-layout-carousel .cosmic-album-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 20px !important;
+    scroll-snap-type: x mandatory !important;
+    padding: 10px 0 !important;
+}
+.cosmic-layout-slider .cosmic-album-card,
+.cosmic-layout-carousel .cosmic-album-card {
+    flex: 0 0 300px !important;
+    scroll-snap-align: start !important;
+}
+.cosmic-layout-carousel.cosmic-cols-2 .cosmic-album-card { flex: 0 0 calc(50% - 20px) !important; }
+.cosmic-layout-carousel.cosmic-cols-3 .cosmic-album-card { flex: 0 0 calc(33.33% - 20px) !important; }
+.cosmic-layout-carousel.cosmic-cols-4 .cosmic-album-card { flex: 0 0 calc(25% - 20px) !important; }
+
+/* ========== ALBUM CARDS ========== */
+.cosmic-album-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cosmic-album-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.cosmic-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ========== OBJECT FIT ========== */
+.cosmic-fit-cover .cosmic-gallery-img {
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+}
+.cosmic-fit-contain .cosmic-gallery-img {
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+    background: #f8fafc;
+}
+.cosmic-fit-original .cosmic-gallery-img {
+    width: 100%;
+    height: auto;
+}
+
+/* ========== HOVER EFFECTS ========== */
+.cosmic-hover-zoom .cosmic-image-wrapper { overflow: hidden; }
+.cosmic-hover-zoom .cosmic-gallery-img { transition: transform 0.3s ease; }
+.cosmic-hover-zoom .cosmic-album-card:hover img { transform: scale(1.05); }
+
+.cosmic-hover-fade .cosmic-album-card { transition: opacity 0.3s; }
+.cosmic-hover-fade .cosmic-album-card:hover { opacity: 0.85; }
+
+/* ========== CAPTION ========== */
+.cosmic-card-caption {
+    padding: 12px;
+    font-size: 13px;
+    color: #475569;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+}
+.cosmic-layout-polaroid .cosmic-card-caption {
+    margin-top: 8px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    border-top: none;
+}
+
+/* ========== LIGHTBOX ========== */
+#cosmic-lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 999999;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+#cosmic-lightbox.active { display: flex; }
+#cosmic-lightbox-img {
+    max-width: 90%;
+    max-height: 80%;
+    object-fit: contain;
+}
+#cosmic-lightbox-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #fff;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    margin: 0 20px;
+    border-radius: 10px;
+}
+.lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    font-size: 30px;
+    padding: 15px 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+.lightbox-prev:hover, .lightbox-next:hover {
+    background: rgba(255,255,255,0.4);
+    transform: translateY(-50%) scale(1.1);
+}
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .cosmic-layout-masonry .cosmic-album-grid { column-count: 2 !important; }
+    .cosmic-layout-grid.cosmic-cols-4 .cosmic-album-grid,
+    .cosmic-layout-grid.cosmic-cols-5 .cosmic-album-grid,
+    .cosmic-layout-grid.cosmic-cols-6 .cosmic-album-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+
+@media (max-width: 768px) {
+    .cosmic-layout-masonry .cosmic-album-grid { column-count: 2 !important; }
+    .cosmic-layout-grid.cosmic-cols-3 .cosmic-album-grid,
+    .cosmic-layout-grid.cosmic-cols-4 .cosmic-album-grid,
+    .cosmic-layout-grid.cosmic-cols-5 .cosmic-album-grid,
+    .cosmic-layout-grid.cosmic-cols-6 .cosmic-album-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .cosmic-layout-carousel .cosmic-album-card { flex: 0 0 calc(50% - 20px) !important; }
+}
+
+@media (max-width: 480px) {
+    .cosmic-layout-masonry .cosmic-album-grid { column-count: 1 !important; }
+    .cosmic-album-grid:not(.cosmic-layout-slider):not(.cosmic-layout-carousel) {
+        grid-template-columns: 1fr !important;
+    }
+    .cosmic-layout-carousel .cosmic-album-card { flex: 0 0 calc(100% - 20px) !important; }
+}

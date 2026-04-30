@@ -1,0 +1,10 @@
+{
+    "modules": [],
+    "settings": {
+        "auto_optimize": true,
+        "seo_analysis": true,
+        "ai_suggestions": true,
+        "real_time_analysis": true,
+        "webp_conversion": true
+    }
+}

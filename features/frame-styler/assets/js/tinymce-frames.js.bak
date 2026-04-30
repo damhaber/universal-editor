@@ -1,0 +1,39 @@
+(function() {
+    tinymce.PluginManager.add('cosmic_frames', function(editor, url) {
+        editor.addButton('cosmic_frames', {
+            title: 'Cosmic Frame Ekle',
+            icon: 'image',
+            onclick: function() {
+                // Frame listesini göster
+                var frames = [
+                    {text: '🐦 Twitter Frame', value: '[social_frame platform="twitter" url=""]'},
+                    {text: '📷 Instagram Frame', value: '[social_frame platform="instagram" url=""]'},
+                    {text: '📰 Auto Haber Frame', value: '[auto_frame url="" type="news"]'},
+                    {text: '🌈 Gradient Frame', value: '[cosmic_frame style="gradient"]İçerik[/cosmic_frame]'}
+                ];
+                
+                var html = '<select id="cosmic-frame-select">';
+                for(var i in frames) {
+                    html += '<option value="' + frames[i].value + '">' + frames[i].text + '</option>';
+                }
+                html += '</select><br><br><input type="text" id="cosmic-frame-url" placeholder="URL girin (varsa)" style="width:100%">';
+                
+                editor.windowManager.open({
+                    title: 'Cosmic Frame Ekle',
+                    body: {type: 'panel', items: [{type: 'html', html: html}]},
+                    buttons: [{text: 'Ekle', type: 'submit'}],
+                    onSubmit: function(e) {
+                        var select = document.getElementById('cosmic-frame-select');
+                        var urlInput = document.getElementById('cosmic-frame-url');
+                        var shortcode = select.value;
+                        if(urlInput.value) {
+                            shortcode = shortcode.replace('url=""', 'url="' + urlInput.value + '"');
+                        }
+                        editor.insertContent(shortcode);
+                        e.close();
+                    }
+                });
+            }
+        });
+    });
+})();

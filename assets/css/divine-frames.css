@@ -1,0 +1,111 @@
+/* 
+ * 🌈 DIVINE FRAMES CSS - TANRISAL ÇERÇEVE STİLLERİ
+ * Dosya: C:\xampp\htdocs\yokno\masal-panel\modules\universal-editor\assets\css\divine-frames.css
+ */
+
+/* 🎨 TEMEL FRAME STİLLERİ */
+.tanrisal-frame {
+    position: relative;
+    border-radius: 12px;
+    padding: 3px;
+    margin: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.frame-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 20px;
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+/* 🌌 COSMIC GRADIENT */
+.frame-cosmic {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 3px solid transparent;
+    border-image: linear-gradient(45deg, #f093fb, #f5576c) 1;
+    animation: cosmic-float 3s ease-in-out infinite;
+}
+
+@keyframes cosmic-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+/* 💡 NEON GLOW */
+.frame-neon {
+    background: linear-gradient(45deg, #00ff87, #60efff);
+    border: 2px solid #00ff87;
+    box-shadow: 0 0 20px #00ff87, 0 0 40px #60efff;
+    animation: neon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes neon-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px #00ff87, 0 0 40px #60efff; }
+    50% { opacity: 0.8; box-shadow: 0 0 10px #00ff87, 0 0 20px #60efff; }
+}
+
+/* 👑 GOLDEN ROYAL */
+.frame-golden {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    border: 4px solid transparent;
+    border-image: linear-gradient(45deg, #ffd700, #ffed4e) 1;
+    animation: golden-shine 4s ease-in-out infinite;
+}
+
+@keyframes golden-shine {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+/* 🕶️ DARK MATRIX */
+.frame-matrix {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 15px #00ff00;
+    animation: matrix-flow 5s linear infinite;
+}
+
+@keyframes matrix-flow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* 🌊 OCEAN DEPTH */
+.frame-ocean {
+    background: linear-gradient(135deg, #00416a 0%, #799f0c 100%);
+    border: 3px solid transparent;
+    border-image: linear-gradient(45deg, #00416a, #799f0c) 1;
+    animation: ocean-wave 6s ease-in-out infinite;
+}
+
+@keyframes ocean-wave {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* 📱 RESPONSIVE TASARIM */
+@media (max-width: 768px) {
+    .tanrisal-frame {
+        margin: 10px 0;
+    }
+    
+    .frame-content {
+        padding: 15px;
+    }
+}
+
+/* 🎭 HOVER EFEKTLERİ */
+.tanrisal-frame:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ✨ DARK MODE DESTEĞİ */
+@media (prefers-color-scheme: dark) {
+    .frame-content {
+        background: rgba(30, 30, 30, 0.95);
+        color: #ffffff;
+    }
+}
